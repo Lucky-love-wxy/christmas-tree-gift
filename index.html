@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>A special gift for you, Merry Christmas!</title>
+    <script type="module" crossorigin src="./assets/index-DypqbNq4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BEUZ2Ut0.css">
+  </head>
+  <body>
+    <audio
+      id="bgm"
+      src="./static/music/Christmas_List.m4a"
+      preload="metadata"
+      loop
+    ></audio>
+    <div id="root"></div>
+    <script>
+      // Attempt autoplay; retry on first user interaction if blocked by policy.
+      (function () {
+        var audio = document.getElementById("bgm");
+        if (!audio) return;
+        audio.volume = 0.2;
+        var tryPlay = function () {
+          if (audio.dataset.userMuted === "true") return;
+          var p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {});
+          }
+        };
+        document.addEventListener("DOMContentLoaded", tryPlay, { once: true });
+        window.addEventListener("pointerdown", tryPlay, { once: true });
+        window.addEventListener("keydown", tryPlay, { once: true });
+      })();
+    </script>
+  </body>
+</html>
